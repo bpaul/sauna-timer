@@ -1,0 +1,5 @@
+<!-- ABOUTME: Images the app uses. -->
+<!-- ABOUTME: The launcher icon is 60x60, the size the epix (Gen 2) expects. -->
+<resources>
+    <bitmap id="LauncherIcon" filename="images/launcher_icon.png" />
+</resources>

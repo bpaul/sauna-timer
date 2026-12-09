@@ -1,0 +1,3 @@
+# ABOUTME: Build configuration for the sauna timer.
+# ABOUTME: Sources come from source/ and resources from resources/ by default.
+project.manifest = manifest.xml

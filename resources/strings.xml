@@ -1,0 +1,8 @@
+<!-- ABOUTME: Text shown by the app and in its Garmin Connect settings. -->
+<!-- ABOUTME: Phase names and menu labels live here so they can be translated. -->
+<resources>
+    <string id="AppName">Sauna Timer</string>
+    <string id="SaunaMinutesTitle">Sauna minutes</string>
+    <string id="CoolMinutesTitle">Cool-down minutes</string>
+    <string id="RoundsTitle">Rounds</string>
+</resources>
