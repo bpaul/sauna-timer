@@ -1,4 +1,4 @@
-// ABOUTME: The timer screen: sauna, cool-down and rounds rings around the countdown.
+// ABOUTME: The timer screen: whole-session, sauna and cool-down rings, outside to inside, around the countdown.
 // ABOUTME: The middle shows the phase or state, time left, round and heart rate.
 
 import Toybox.Graphics;
@@ -61,18 +61,18 @@ class SaunaView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
-    //! Sauna outermost, then cool-down (left out when there is none), then rounds.
+    //! Rounds (the whole session) outermost, then sauna, then cool-down innermost, left out when there is none.
     private function drawRings(dc as Dc, centerX as Number, centerY as Number, clock as SaunaClock) as Void {
         var width = dc.getWidth() * 26 / 416;
         var gap = dc.getWidth() * 6 / 416;
         var radius = centerX - gap - width / 2;
+        Ring.draw(dc, centerX, centerY, radius, width, ROUNDS_COLOR, ROUNDS_TRACK, clock.sessionProgress());
+        radius -= width + gap;
         Ring.draw(dc, centerX, centerY, radius, width, SAUNA_COLOR, SAUNA_TRACK, clock.saunaProgress());
         if (clock.hasCoolDown()) {
             radius -= width + gap;
             Ring.draw(dc, centerX, centerY, radius, width, COOL_COLOR, COOL_TRACK, clock.coolProgress());
         }
-        radius -= width + gap;
-        Ring.draw(dc, centerX, centerY, radius, width, ROUNDS_COLOR, ROUNDS_TRACK, clock.sessionProgress());
     }
 
     private function stateLabel(session as SaunaSession) as String {
