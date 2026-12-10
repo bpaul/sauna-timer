@@ -1,5 +1,5 @@
 // ABOUTME: Unit tests for SaunaClock, run in the simulator with `monkeydo <prg> <device> -t`.
-// ABOUTME: They cover phases, rounds, remaining time, skipped cool-downs and finishing.
+// ABOUTME: They cover phases, rounds, remaining time, no cool-down, skipping a phase, finishing and ring progress.
 
 import Toybox.Lang;
 import Toybox.Test;
@@ -157,5 +157,36 @@ function everyRingIsFullWhenFinished(logger as Logger) as Boolean {
 function coolDownCanBeSkipped(logger as Logger) as Boolean {
     Test.assertEqual(new SaunaClock(10 * 60, 0, 2).hasCoolDown(), false);
     Test.assertEqual(new SaunaClock(10 * 60, 5 * 60, 2).hasCoolDown(), true);
+    return true;
+}
+
+(:test)
+function skippingTheSaunaStartsTheCoolDown(logger as Logger) as Boolean {
+    var clock = new SaunaClock(15 * 60, 5 * 60, 3);
+    clock.advance(100 * 1000);
+    Test.assertEqual(clock.skipPhase(), 1);
+    Test.assertEqual(clock.phase(), SaunaClock.PHASE_COOL);
+    Test.assertEqual(clock.round(), 1);
+    Test.assertEqual(clock.remainingSeconds(), 300);
+    return true;
+}
+
+(:test)
+function skippingTheCoolDownStartsTheNextRound(logger as Logger) as Boolean {
+    var clock = new SaunaClock(15 * 60, 5 * 60, 3);
+    clock.advance(1000 * 1000);
+    Test.assertEqual(clock.skipPhase(), 1);
+    Test.assertEqual(clock.phase(), SaunaClock.PHASE_SAUNA);
+    Test.assertEqual(clock.round(), 2);
+    Test.assertEqual(clock.remainingSeconds(), 900);
+    return true;
+}
+
+(:test)
+function skippingTheLastPhaseFinishes(logger as Logger) as Boolean {
+    var clock = new SaunaClock(60, 0, 1);
+    Test.assertEqual(clock.skipPhase(), 1);
+    Test.assertEqual(clock.isFinished(), true);
+    Test.assertEqual(clock.skipPhase(), 0);
     return true;
 }

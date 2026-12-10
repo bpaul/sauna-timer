@@ -76,6 +76,12 @@ class SaunaController {
         WatchUi.requestUpdate();
     }
 
+    //! DOWN while paused: end the current phase now.
+    public function skip() as Void {
+        onPhasesEnded(_session.skip());
+        WatchUi.requestUpdate();
+    }
+
     //! End the session before the clock runs out and save what was recorded.
     public function saveEarly() as Void {
         _session.finish();
@@ -126,6 +132,11 @@ class SaunaController {
         var now = System.getTimer();
         var ended = _session.tick(now - _lastTickMs);
         _lastTickMs = now;
+        onPhasesEnded(ended);
+    }
+
+    //! Chime and mark a lap when a phase ends; save when the last one has.
+    private function onPhasesEnded(ended as Number) as Void {
         if (ended == 0) {
             return;
         }

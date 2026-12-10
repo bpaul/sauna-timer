@@ -1,5 +1,5 @@
 // ABOUTME: A sauna session as the watch buttons drive it: ready, running, paused or finished.
-// ABOUTME: Its clock only moves while running; it finishes when the clock runs out or it is saved early.
+// ABOUTME: Its clock moves while running or when a phase is skipped while paused; it finishes when the clock runs out or it is saved early.
 
 import Toybox.Lang;
 
@@ -43,6 +43,19 @@ class SaunaSession {
             return 0;
         }
         var ended = _clock.advance(milliseconds);
+        if (_clock.isFinished()) {
+            _state = STATE_FINISHED;
+        }
+        return ended;
+    }
+
+    //! While paused, jump to the end of the current phase and stay paused.
+    //! @return How many phases ended: 1, or 0 when not paused
+    public function skip() as Number {
+        if (_state != STATE_PAUSED) {
+            return 0;
+        }
+        var ended = _clock.skipPhase();
         if (_clock.isFinished()) {
             _state = STATE_FINISHED;
         }

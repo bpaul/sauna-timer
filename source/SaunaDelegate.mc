@@ -1,5 +1,5 @@
 // ABOUTME: The timer screen's buttons: START pauses and resumes; BACK while paused opens Save or Discard.
-// ABOUTME: DOWN cycles the bottom reading; BACK leaves once finished and is ignored while running.
+// ABOUTME: DOWN cycles the bottom reading, or skips to the next phase while paused; BACK leaves once finished.
 
 import Toybox.Lang;
 import Toybox.WatchUi;
@@ -19,7 +19,11 @@ class SaunaDelegate extends WatchUi.BehaviorDelegate {
     }
 
     public function onNextPage() as Boolean {
-        _controller.nextMetric();
+        if (_controller.session().state() == SaunaSession.STATE_PAUSED) {
+            _controller.skip();
+        } else {
+            _controller.nextMetric();
+        }
         return true;
     }
 

@@ -40,6 +40,16 @@ class SaunaClock {
         return phasesEnded(_elapsedMs) - before;
     }
 
+    //! Jump to the end of the current phase.
+    //! @return How many phases ended: 1, or 0 once finished
+    public function skipPhase() as Number {
+        if (isFinished()) {
+            return 0;
+        }
+        var phaseEndMs = inSauna() ? _saunaMs : _roundMs;
+        return advance(phaseEndMs - withinRoundMs());
+    }
+
     public function isFinished() as Boolean {
         return _elapsedMs >= _totalMs;
     }
