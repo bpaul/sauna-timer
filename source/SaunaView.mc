@@ -1,0 +1,102 @@
+// ABOUTME: The timer screen: sauna, cool-down and rounds rings around the countdown.
+// ABOUTME: The middle shows the phase or state, time left, round and heart rate.
+
+import Toybox.Graphics;
+import Toybox.Lang;
+import Toybox.WatchUi;
+
+class SaunaView extends WatchUi.View {
+
+    private const SAUNA_COLOR = 0xFF5A1F;
+    private const SAUNA_TRACK = 0x3A1608;
+    private const COOL_COLOR = 0x4FC3F7;
+    private const COOL_TRACK = 0x0F2B38;
+    private const ROUNDS_COLOR = 0x5BE36B;
+    private const ROUNDS_TRACK = 0x133318;
+    private const HEART_COLOR = 0xFF3B4E;
+
+    private var _controller as SaunaController;
+
+    public function initialize(controller as SaunaController) {
+        View.initialize();
+        _controller = controller;
+    }
+
+    public function onUpdate(dc as Dc) as Void {
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+
+        var session = _controller.session();
+        var clock = session.clock();
+        var centerX = dc.getWidth() / 2;
+        var centerY = dc.getHeight() / 2;
+        drawRings(dc, centerX, centerY, clock);
+
+        var label = stateLabel(session);
+        dc.setColor(labelColor(session), Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, centerY - dc.getHeight() / 7, Graphics.FONT_SMALL, label,
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        if (session.state() == SaunaSession.STATE_FINISHED) {
+            dc.drawText(centerX, centerY, Graphics.FONT_MEDIUM, text(Rez.Strings.Saved),
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        } else {
+            dc.drawText(centerX, centerY, Graphics.FONT_NUMBER_MEDIUM, TimeText.minutesSeconds(clock.remainingSeconds()),
+                Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
+
+        dc.setColor(ROUNDS_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, centerY + dc.getHeight() / 8, Graphics.FONT_TINY,
+            text(Rez.Strings.Round) + " " + clock.round() + "/" + clock.rounds(),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+
+        var heartRate = _controller.heartRate();
+        dc.setColor(HEART_COLOR, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, centerY + dc.getHeight() / 5, Graphics.FONT_TINY,
+            (heartRate != null ? heartRate.toString() : "--") + " " + text(Rez.Strings.Bpm),
+            Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    //! Sauna outermost, then cool-down (left out when there is none), then rounds.
+    private function drawRings(dc as Dc, centerX as Number, centerY as Number, clock as SaunaClock) as Void {
+        var width = dc.getWidth() * 26 / 416;
+        var gap = dc.getWidth() * 6 / 416;
+        var radius = centerX - gap - width / 2;
+        Ring.draw(dc, centerX, centerY, radius, width, SAUNA_COLOR, SAUNA_TRACK, clock.saunaProgress());
+        if (clock.hasCoolDown()) {
+            radius -= width + gap;
+            Ring.draw(dc, centerX, centerY, radius, width, COOL_COLOR, COOL_TRACK, clock.coolProgress());
+        }
+        radius -= width + gap;
+        Ring.draw(dc, centerX, centerY, radius, width, ROUNDS_COLOR, ROUNDS_TRACK, clock.sessionProgress());
+    }
+
+    private function stateLabel(session as SaunaSession) as String {
+        var state = session.state();
+        if (state == SaunaSession.STATE_READY) {
+            return text(Rez.Strings.Ready);
+        }
+        if (state == SaunaSession.STATE_PAUSED) {
+            return text(Rez.Strings.Paused);
+        }
+        if (state == SaunaSession.STATE_FINISHED) {
+            return text(Rez.Strings.Done);
+        }
+        return session.clock().phase() == SaunaClock.PHASE_SAUNA ? text(Rez.Strings.Sauna) : text(Rez.Strings.CoolDown);
+    }
+
+    private function labelColor(session as SaunaSession) as ColorType {
+        if (session.state() != SaunaSession.STATE_RUNNING) {
+            return Graphics.COLOR_LT_GRAY;
+        }
+        return session.clock().phase() == SaunaClock.PHASE_SAUNA ? SAUNA_COLOR : COOL_COLOR;
+    }
+
+    private function text(id as ResourceId) as String {
+        return WatchUi.loadResource(id) as String;
+    }
+}

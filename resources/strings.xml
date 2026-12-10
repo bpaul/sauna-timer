@@ -5,4 +5,23 @@
     <string id="SaunaMinutesTitle">Sauna minutes</string>
     <string id="CoolMinutesTitle">Cool-down minutes</string>
     <string id="RoundsTitle">Rounds</string>
+    <string id="Ready">READY</string>
+    <string id="Paused">PAUSED</string>
+    <string id="Sauna">SAUNA</string>
+    <string id="CoolDown">COOL DOWN</string>
+    <string id="Done">DONE</string>
+    <string id="Saved">Saved</string>
+    <string id="Round">Round</string>
+    <string id="Bpm">bpm</string>
+    <string id="SetupTitle">Setup</string>
+    <string id="SaunaItem">Sauna</string>
+    <string id="CoolItem">Cool-down</string>
+    <string id="RoundsItem">Rounds</string>
+    <string id="Minutes">min</string>
+    <string id="Off">Off</string>
+    <string id="PausedTitle">Paused</string>
+    <string id="Resume">Resume</string>
+    <string id="Save">Save</string>
+    <string id="Discard">Discard</string>
+    <string id="DiscardQuestion">Discard session?</string>
 </resources>
