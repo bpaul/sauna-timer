@@ -19,10 +19,15 @@ class SaunaView extends WatchUi.View {
     private const TEMPERATURE_COLOR = 0xFFB74D;
 
     private var _controller as SaunaController;
+    private var _layout as ScreenLayout?;
 
     public function initialize(controller as SaunaController) {
         View.initialize();
         _controller = controller;
+    }
+
+    public function onLayout(dc as Dc) as Void {
+        _layout = new ScreenLayout(dc);
     }
 
     public function onUpdate(dc as Dc) as Void {
@@ -32,36 +37,36 @@ class SaunaView extends WatchUi.View {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
+        var layout = _layout as ScreenLayout;
         var session = _controller.session();
         var clock = session.clock();
-        var centerX = dc.getWidth() / 2;
-        var centerY = dc.getHeight() / 2;
-        drawRings(dc, centerX, centerY, clock);
+        var centerX = layout.centerX;
+        drawRings(dc, layout, clock);
 
         var label = stateLabel(session);
         dc.setColor(labelColor(session), Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, centerY - dc.getHeight() / 7, Graphics.FONT_SMALL, label,
+        dc.drawText(centerX, layout.labelY, layout.labelFont, label,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         if (session.state() == SaunaSession.STATE_FINISHED) {
-            dc.drawText(centerX, centerY, Graphics.FONT_MEDIUM, text(Rez.Strings.Saved),
+            dc.drawText(centerX, layout.centerY, layout.savedFont, text(Rez.Strings.Saved),
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         } else {
-            dc.drawText(centerX, centerY, Graphics.FONT_NUMBER_MEDIUM, TimeText.minutesSeconds(clock.remainingSeconds()),
+            dc.drawText(centerX, layout.centerY, layout.countFont, TimeText.minutesSeconds(clock.remainingSeconds()),
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         }
 
         dc.setColor(ROUNDS_COLOR, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, centerY + dc.getHeight() / 8, Graphics.FONT_TINY,
+        dc.drawText(centerX, layout.roundY, layout.roundFont,
             text(Rez.Strings.Round) + " " + clock.round() + "/" + clock.rounds(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        drawMetric(dc, centerX, centerY + dc.getHeight() / 5);
+        drawMetric(dc, layout);
     }
 
     //! The bottom line: the reading DOWN selects, in its own colour.
-    private function drawMetric(dc as Dc, centerX as Number, y as Number) as Void {
+    private function drawMetric(dc as Dc, layout as ScreenLayout) as Void {
         var metric = _controller.metric();
         var fahrenheit = System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
         var color = HEART_COLOR;
@@ -74,21 +79,22 @@ class SaunaView extends WatchUi.View {
             unit = fahrenheit ? text(Rez.Strings.Fahrenheit) : text(Rez.Strings.Celsius);
         }
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, y, Graphics.FONT_TINY,
+        dc.drawText(layout.centerX, layout.metricY, layout.metricFont,
             Metric.valueText(metric, _controller.metricValue(), fahrenheit) + " " + unit,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     //! Rounds (the whole session) outermost, then sauna, then cool-down innermost, left out when there is none.
-    private function drawRings(dc as Dc, centerX as Number, centerY as Number, clock as SaunaClock) as Void {
-        var width = dc.getWidth() * 26 / 416;
-        var gap = dc.getWidth() * 6 / 416;
-        var radius = centerX - gap - width / 2;
+    private function drawRings(dc as Dc, layout as ScreenLayout, clock as SaunaClock) as Void {
+        var centerX = layout.centerX;
+        var centerY = layout.centerY;
+        var width = layout.ringWidth;
+        var radius = layout.outerRadius;
         Ring.draw(dc, centerX, centerY, radius, width, ROUNDS_COLOR, ROUNDS_TRACK, clock.sessionProgress());
-        radius -= width + gap;
+        radius -= width + layout.ringGap;
         Ring.draw(dc, centerX, centerY, radius, width, SAUNA_COLOR, SAUNA_TRACK, clock.saunaProgress());
         if (clock.hasCoolDown()) {
-            radius -= width + gap;
+            radius -= width + layout.ringGap;
             Ring.draw(dc, centerX, centerY, radius, width, COOL_COLOR, COOL_TRACK, clock.coolProgress());
         }
     }
