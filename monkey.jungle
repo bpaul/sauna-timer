@@ -1,3 +1,36 @@
 # ABOUTME: Build configuration for the sauna timer.
-# ABOUTME: Sources come from source/ and resources from resources/ by default.
+# ABOUTME: Sources come from source/ and resources from resources/, plus a launcher icon size per watch.
 project.manifest = manifest.xml
+
+# Watches whose launcher icon is not 60x60 take theirs from icons/<size>.
+instinctcrossoveramoled.resourcePath = $(instinctcrossoveramoled.resourcePath);icons/38
+fr165.resourcePath = $(fr165.resourcePath);icons/54
+fr165m.resourcePath = $(fr165m.resourcePath);icons/54
+fr170.resourcePath = $(fr170.resourcePath);icons/54
+fr170m.resourcePath = $(fr170m.resourcePath);icons/54
+fr57042mm.resourcePath = $(fr57042mm.resourcePath);icons/54
+fr70.resourcePath = $(fr70.resourcePath);icons/54
+venu441mm.resourcePath = $(venu441mm.resourcePath);icons/54
+vivoactive6.resourcePath = $(vivoactive6.resourcePath);icons/54
+approachs50.resourcePath = $(approachs50.resourcePath);icons/56
+vivoactive5.resourcePath = $(vivoactive5.resourcePath);icons/56
+venu2s.resourcePath = $(venu2s.resourcePath);icons/61
+approachs7247mm.resourcePath = $(approachs7247mm.resourcePath);icons/65
+d2mach2.resourcePath = $(d2mach2.resourcePath);icons/65
+d2mach2pro.resourcePath = $(d2mach2pro.resourcePath);icons/65
+fenix847mm.resourcePath = $(fenix847mm.resourcePath);icons/65
+fenix8pro47mm.resourcePath = $(fenix8pro47mm.resourcePath);icons/65
+fenix947mm.resourcePath = $(fenix947mm.resourcePath);icons/65
+fenix9pro47mm.resourcePath = $(fenix9pro47mm.resourcePath);icons/65
+fenix9pro51mm.resourcePath = $(fenix9pro51mm.resourcePath);icons/65
+fr57047mm.resourcePath = $(fr57047mm.resourcePath);icons/65
+fr965.resourcePath = $(fr965.resourcePath);icons/65
+fr970.resourcePath = $(fr970.resourcePath);icons/65
+marq3.resourcePath = $(marq3.resourcePath);icons/65
+venu445mm.resourcePath = $(venu445mm.resourcePath);icons/65
+approachs7047mm.resourcePath = $(approachs7047mm.resourcePath);icons/70
+d2airx10.resourcePath = $(d2airx10.resourcePath);icons/70
+venu2.resourcePath = $(venu2.resourcePath);icons/70
+venu2plus.resourcePath = $(venu2plus.resourcePath);icons/70
+venu3.resourcePath = $(venu3.resourcePath);icons/70
+venu3s.resourcePath = $(venu3s.resourcePath);icons/70

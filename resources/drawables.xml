@@ -1,5 +1,5 @@
 <!-- ABOUTME: Images the app uses. -->
-<!-- ABOUTME: The launcher icon is 60x60, the size the epix (Gen 2) expects. -->
+<!-- ABOUTME: The launcher icon at 60x60, the size most supported watches expect; icons/ holds the other sizes. -->
 <resources>
     <bitmap id="LauncherIcon" filename="images/launcher_icon.png" />
 </resources>

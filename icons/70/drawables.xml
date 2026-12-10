@@ -1,0 +1,5 @@
+<!-- ABOUTME: Images the app uses. -->
+<!-- ABOUTME: The launcher icon at 70x70, for the watches monkey.jungle assigns to this folder. -->
+<resources>
+    <bitmap id="LauncherIcon" filename="images/launcher_icon.png" />
+</resources>
