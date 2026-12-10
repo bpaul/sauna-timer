@@ -39,7 +39,7 @@ The app opens on setup: **Start** at the top, then **Sauna** (1–60 minutes), *
 
 The session saves itself when the last phase ends. BACK then leaves the app.
 
-On touchscreen watches without UP and DOWN buttons (Venu, vívoactive, Approach, and D2 Air X10 and X15), swipe up instead of pressing DOWN.
+On touchscreen watches without UP and DOWN buttons (Venu, vívoactive, Approach, and D2 Air X10 and X15), swipe up instead of pressing DOWN. The timer screen ignores taps, so a drip of sweat can't pause it; use the START button.
 
 ## Requirements
 

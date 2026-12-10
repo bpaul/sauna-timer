@@ -1,5 +1,5 @@
 // ABOUTME: The timer screen's buttons: START pauses and resumes; BACK while paused opens Save or Discard.
-// ABOUTME: DOWN cycles the bottom reading, or skips to the next phase while paused; BACK leaves once finished.
+// ABOUTME: DOWN cycles the bottom reading, or skips while paused; BACK leaves once finished; taps are ignored.
 
 import Toybox.Lang;
 import Toybox.WatchUi;
@@ -15,6 +15,11 @@ class SaunaDelegate extends WatchUi.BehaviorDelegate {
 
     public function onSelect() as Boolean {
         _controller.toggle();
+        return true;
+    }
+
+    //! Swallow taps on touchscreen watches, which would otherwise count as START, so sweat can't pause the session.
+    public function onTap(clickEvent as WatchUi.ClickEvent) as Boolean {
         return true;
     }
 
