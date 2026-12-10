@@ -1,5 +1,5 @@
 // ABOUTME: Unit tests for fitting text inside a circle: the room across it at a height, and the font that fits.
-// ABOUTME: Fonts are measured on the watch the tests run on, so they hold for every supported screen.
+// ABOUTME: Fonts are measured on the watch the tests run on; some watches share one font between sizes, so the cases use sizes that differ everywhere.
 
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -28,20 +28,23 @@ function thereIsNoRoomOnOrOutsideTheCircle(logger as Logger) as Boolean {
 (:test)
 function theLargestFontThatFitsIsChosen(logger as Logger) as Boolean {
     var dc = TestScreen.dc();
-    var fonts = [Graphics.FONT_SMALL, Graphics.FONT_TINY, Graphics.FONT_XTINY];
+    var fonts = [Graphics.FONT_LARGE, Graphics.FONT_XTINY, Graphics.FONT_TINY];
     var texts = ["COOL DOWN"];
-    Test.assertEqual(TextFit.font(dc, texts, fonts, 1000.0f), Graphics.FONT_SMALL);
-    var tinyHalfWidth = dc.getTextWidthInPixels("COOL DOWN", Graphics.FONT_TINY) / 2.0f;
-    Test.assertEqual(TextFit.font(dc, texts, fonts, tinyHalfWidth), Graphics.FONT_TINY);
+    Test.assertEqual(TextFit.font(dc, texts, fonts, 1000.0f), Graphics.FONT_LARGE);
+    var xtinyHalfWidth = dc.getTextWidthInPixels("COOL DOWN", Graphics.FONT_XTINY) / 2.0f;
+    Test.assertEqual(TextFit.font(dc, texts, fonts, xtinyHalfWidth), Graphics.FONT_XTINY);
     return true;
 }
 
 (:test)
 function everyTextMustFitInTheChosenFont(logger as Logger) as Boolean {
     var dc = TestScreen.dc();
-    var fonts = [Graphics.FONT_SMALL, Graphics.FONT_TINY];
-    var tinyHalfWidth = dc.getTextWidthInPixels("COOL DOWN", Graphics.FONT_TINY) / 2.0f;
-    Test.assertEqual(TextFit.font(dc, ["SAUNA", "COOL DOWN"], fonts, tinyHalfWidth), Graphics.FONT_TINY);
+    var fonts = [Graphics.FONT_LARGE, Graphics.FONT_XTINY, Graphics.FONT_TINY];
+    var saunaLarge = dc.getTextWidthInPixels("SAUNA", Graphics.FONT_LARGE);
+    var coolDownXTiny = dc.getTextWidthInPixels("COOL DOWN", Graphics.FONT_XTINY);
+    var halfWidth = (saunaLarge > coolDownXTiny ? saunaLarge : coolDownXTiny) / 2.0f;
+    Test.assertEqual(TextFit.font(dc, ["SAUNA"], fonts, halfWidth), Graphics.FONT_LARGE);
+    Test.assertEqual(TextFit.font(dc, ["SAUNA", "COOL DOWN"], fonts, halfWidth), Graphics.FONT_XTINY);
     return true;
 }
 
