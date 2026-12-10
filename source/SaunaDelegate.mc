@@ -1,5 +1,5 @@
 // ABOUTME: The timer screen's buttons: START pauses and resumes; BACK while paused opens Save or Discard.
-// ABOUTME: BACK leaves the app once the session has finished and is ignored while it runs.
+// ABOUTME: DOWN cycles the bottom reading; BACK leaves once finished and is ignored while running.
 
 import Toybox.Lang;
 import Toybox.WatchUi;
@@ -15,6 +15,11 @@ class SaunaDelegate extends WatchUi.BehaviorDelegate {
 
     public function onSelect() as Boolean {
         _controller.toggle();
+        return true;
+    }
+
+    public function onNextPage() as Boolean {
+        _controller.nextMetric();
         return true;
     }
 

@@ -1,7 +1,8 @@
-// ABOUTME: Runs a sauna session on the watch: the once-a-second timer, heart rate, chimes and activity recording.
+// ABOUTME: Runs a sauna session on the watch: the once-a-second timer, readings, chimes and activity recording.
 // ABOUTME: The screen and buttons go through it; the timing rules themselves live in SaunaSession and SaunaClock.
 
 import Toybox.Activity;
+import Toybox.ActivityMonitor;
 import Toybox.ActivityRecording;
 import Toybox.Lang;
 import Toybox.Sensor;
@@ -14,6 +15,8 @@ class SaunaController {
     private var _session as SaunaSession;
     private var _recording as ActivityRecording.Session?;
     private var _heartRate as Number?;
+    private var _temperature as Float?;
+    private var _metric as Metric.Kind = Metric.METRIC_HEART_RATE;
     private var _timer as Timer.Timer;
     private var _lastTickMs as Number;
 
@@ -30,9 +33,27 @@ class SaunaController {
         return _session;
     }
 
-    //! Beats per minute, or null before the first reading.
-    public function heartRate() as Number? {
-        return _heartRate;
+    //! Which reading the bottom line shows.
+    public function metric() as Metric.Kind {
+        return _metric;
+    }
+
+    //! The DOWN button: show the next reading.
+    public function nextMetric() as Void {
+        _metric = Metric.next(_metric);
+        WatchUi.requestUpdate();
+    }
+
+    //! The shown reading: beats per minute, stress score or degrees Celsius; null when the watch has none.
+    public function metricValue() as Numeric? {
+        if (_metric == Metric.METRIC_HEART_RATE) {
+            return _heartRate;
+        }
+        if (_metric == Metric.METRIC_TEMPERATURE) {
+            return _temperature;
+        }
+        var activity = ActivityMonitor.getInfo();
+        return (activity has :stressScore) ? activity.stressScore : null;
     }
 
     //! The START button: start recording, pause it or resume it.
@@ -97,6 +118,7 @@ class SaunaController {
 
     public function onSensor(info as Sensor.Info) as Void {
         _heartRate = info.heartRate;
+        _temperature = info.temperature;
     }
 
     //! Count the running time since the last tick and react to phases that ended.

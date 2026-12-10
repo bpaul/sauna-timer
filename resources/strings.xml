@@ -13,6 +13,9 @@
     <string id="Saved">Saved</string>
     <string id="Round">Round</string>
     <string id="Bpm">bpm</string>
+    <string id="Stress">stress</string>
+    <string id="Celsius">°C</string>
+    <string id="Fahrenheit">°F</string>
     <string id="SetupTitle">Setup</string>
     <string id="Start">Start</string>
     <string id="SaunaItem">Sauna</string>

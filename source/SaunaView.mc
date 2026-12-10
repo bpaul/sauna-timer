@@ -1,8 +1,9 @@
 // ABOUTME: The timer screen: whole-session, sauna and cool-down rings, outside to inside, around the countdown.
-// ABOUTME: The middle shows the phase or state, time left, round and heart rate.
+// ABOUTME: The middle shows the phase or state, time left, round, and heart rate, stress or temperature.
 
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.System;
 import Toybox.WatchUi;
 
 class SaunaView extends WatchUi.View {
@@ -14,6 +15,8 @@ class SaunaView extends WatchUi.View {
     private const ROUNDS_COLOR = 0x5BE36B;
     private const ROUNDS_TRACK = 0x133318;
     private const HEART_COLOR = 0xFF3B4E;
+    private const STRESS_COLOR = 0xB39DDB;
+    private const TEMPERATURE_COLOR = 0xFFB74D;
 
     private var _controller as SaunaController;
 
@@ -54,10 +57,25 @@ class SaunaView extends WatchUi.View {
             text(Rez.Strings.Round) + " " + clock.round() + "/" + clock.rounds(),
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
 
-        var heartRate = _controller.heartRate();
-        dc.setColor(HEART_COLOR, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(centerX, centerY + dc.getHeight() / 5, Graphics.FONT_TINY,
-            (heartRate != null ? heartRate.toString() : "--") + " " + text(Rez.Strings.Bpm),
+        drawMetric(dc, centerX, centerY + dc.getHeight() / 5);
+    }
+
+    //! The bottom line: the reading DOWN selects, in its own colour.
+    private function drawMetric(dc as Dc, centerX as Number, y as Number) as Void {
+        var metric = _controller.metric();
+        var fahrenheit = System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
+        var color = HEART_COLOR;
+        var unit = text(Rez.Strings.Bpm);
+        if (metric == Metric.METRIC_STRESS) {
+            color = STRESS_COLOR;
+            unit = text(Rez.Strings.Stress);
+        } else if (metric == Metric.METRIC_TEMPERATURE) {
+            color = TEMPERATURE_COLOR;
+            unit = fahrenheit ? text(Rez.Strings.Fahrenheit) : text(Rez.Strings.Celsius);
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(centerX, y, Graphics.FONT_TINY,
+            Metric.valueText(metric, _controller.metricValue(), fahrenheit) + " " + unit,
             Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
