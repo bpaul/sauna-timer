@@ -42,6 +42,7 @@ class SaunaController {
         _session.toggle();
         if (wasReady) {
             _recording = ActivityRecording.createSession({:name=>"Sauna", :sport=>Activity.SPORT_GENERIC});
+            Chime.playStart();
         }
         var recording = _recording;
         if (recording != null) {

@@ -1,4 +1,4 @@
-// ABOUTME: The calm alerts: a soft falling chime when a phase ends, a rising one when the session ends.
+// ABOUTME: The calm alerts: a short rising chime at the start, a falling one when a phase ends, a rising one at the end.
 // ABOUTME: Each plays low notes slowly with one long, light vibration, suited to a quiet sauna.
 
 import Toybox.Attention;
@@ -9,14 +9,23 @@ module Chime {
     //! Vibration strength in percent: light enough to be gentle, strong enough to notice.
     const VIBRATION_STRENGTH = 40;
 
-    //! E5, C5, A4: notes as [frequency in Hz, duration in ms].
-    function phaseEndNotes() as Array<[Number, Number]> {
-        return [[659, 350], [523, 350], [440, 700]];
+    //! A3, E4: notes as [frequency in Hz, duration in ms].
+    function startNotes() as Array<[Number, Number]> {
+        return [[220, 250], [330, 450]];
     }
 
-    //! A4, C5, E5, A5: notes as [frequency in Hz, duration in ms].
+    //! E4, C4, A3: notes as [frequency in Hz, duration in ms].
+    function phaseEndNotes() as Array<[Number, Number]> {
+        return [[330, 350], [262, 350], [220, 700]];
+    }
+
+    //! A3, C4, E4, A4: notes as [frequency in Hz, duration in ms].
     function sessionEndNotes() as Array<[Number, Number]> {
-        return [[440, 350], [523, 350], [659, 350], [880, 900]];
+        return [[220, 350], [262, 350], [330, 350], [440, 900]];
+    }
+
+    function playStart() as Void {
+        play(startNotes(), 500);
     }
 
     function playPhaseEnd() as Void {
