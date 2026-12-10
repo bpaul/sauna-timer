@@ -1,9 +1,8 @@
-// ABOUTME: Runs a sauna session on the watch: the once-a-second timer, heart rate, alerts and activity recording.
+// ABOUTME: Runs a sauna session on the watch: the once-a-second timer, heart rate, chimes and activity recording.
 // ABOUTME: The screen and buttons go through it; the timing rules themselves live in SaunaSession and SaunaClock.
 
 import Toybox.Activity;
 import Toybox.ActivityRecording;
-import Toybox.Attention;
 import Toybox.Lang;
 import Toybox.Sensor;
 import Toybox.System;
@@ -109,13 +108,13 @@ class SaunaController {
         }
         if (_session.state() == SaunaSession.STATE_FINISHED) {
             save();
-            alert(Attention.TONE_SUCCESS, 3);
+            Chime.playSessionEnd();
         } else {
             var recording = _recording;
             if (recording != null) {
                 recording.addLap();
             }
-            alert(Attention.TONE_INTERVAL_ALERT, 2);
+            Chime.playPhaseEnd();
         }
     }
 
@@ -129,22 +128,5 @@ class SaunaController {
         }
         recording.save();
         _recording = null;
-    }
-
-    //! Beep once and buzz a number of times.
-    private function alert(tone as Attention.Tone, buzzes as Number) as Void {
-        if (Attention has :playTone) {
-            Attention.playTone(tone);
-        }
-        if (Attention has :vibrate) {
-            var pattern = [] as Array<Attention.VibeProfile>;
-            for (var i = 0; i < buzzes; i++) {
-                if (i > 0) {
-                    pattern.add(new Attention.VibeProfile(0, 200));
-                }
-                pattern.add(new Attention.VibeProfile(100, 400));
-            }
-            Attention.vibrate(pattern);
-        }
     }
 }
