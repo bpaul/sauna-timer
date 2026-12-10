@@ -1,5 +1,5 @@
-// ABOUTME: The timer screen's buttons: START starts, pauses and resumes; BACK while paused opens Save or Discard.
-// ABOUTME: MENU before starting opens setup; BACK leaves the app only before starting or once finished.
+// ABOUTME: The timer screen's buttons: START pauses and resumes; BACK while paused opens Save or Discard.
+// ABOUTME: BACK leaves the app once the session has finished and is ignored while it runs.
 
 import Toybox.Lang;
 import Toybox.WatchUi;
@@ -26,13 +26,5 @@ class SaunaDelegate extends WatchUi.BehaviorDelegate {
             return true;
         }
         return state == SaunaSession.STATE_RUNNING;
-    }
-
-    public function onMenu() as Boolean {
-        if (_controller.session().state() == SaunaSession.STATE_READY) {
-            var menu = new SetupMenu();
-            WatchUi.pushView(menu, new SetupMenuDelegate(_controller, menu), WatchUi.SLIDE_UP);
-        }
-        return true;
     }
 }

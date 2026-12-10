@@ -1,5 +1,5 @@
-// ABOUTME: The setup menu opened with MENU before a session starts: sauna minutes, cool-down minutes and rounds.
-// ABOUTME: Choosing an item opens a number picker; the chosen value is stored and used for the next session.
+// ABOUTME: The screen the app opens on: Start, then sauna minutes, cool-down minutes and rounds.
+// ABOUTME: Start begins the session on the timer screen; a setting opens a number picker and stores its value.
 
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -9,6 +9,7 @@ class SetupMenu extends WatchUi.Menu2 {
 
     public function initialize() {
         Menu2.initialize({:title=>Rez.Strings.SetupTitle});
+        addItem(new WatchUi.MenuItem(Rez.Strings.Start, null, :start, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.SaunaItem, valueText(Settings.SAUNA_MINUTES), Settings.SAUNA_MINUTES, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.CoolItem, valueText(Settings.COOL_MINUTES), Settings.COOL_MINUTES, null));
         addItem(new WatchUi.MenuItem(Rez.Strings.RoundsItem, valueText(Settings.ROUNDS), Settings.ROUNDS, null));
@@ -39,6 +40,11 @@ class SetupMenuDelegate extends WatchUi.Menu2InputDelegate {
     }
 
     public function onSelect(item as MenuItem) as Void {
+        if (item.getId() == :start) {
+            _controller.toggle();
+            WatchUi.switchToView(new SaunaView(_controller), new SaunaDelegate(_controller), WatchUi.SLIDE_LEFT);
+            return;
+        }
         var key = item.getId() as String;
         var picker = new NumberPicker(item.getLabel(), Settings.minimum(key), Settings.maximum(key), Settings.get(key));
         WatchUi.pushView(picker, new NumberPickerDelegate(_controller, item, _menu), WatchUi.SLIDE_LEFT);

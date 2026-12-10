@@ -1,5 +1,5 @@
 // ABOUTME: The sauna timer app's entry point, named in manifest.xml.
-// ABOUTME: It opens the timer screen and passes on settings changed in Garmin Connect.
+// ABOUTME: It opens on the setup menu and passes on settings changed in Garmin Connect.
 
 import Toybox.Application;
 import Toybox.Lang;
@@ -16,7 +16,8 @@ class SaunaTimerApp extends Application.AppBase {
     public function getInitialView() as [Views] or [Views, InputDelegates] {
         var controller = new SaunaController();
         _controller = controller;
-        return [new SaunaView(controller), new SaunaDelegate(controller)];
+        var menu = new SetupMenu();
+        return [menu, new SetupMenuDelegate(controller, menu)];
     }
 
     public function onSettingsChanged() as Void {
