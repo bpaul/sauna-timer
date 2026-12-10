@@ -1,6 +1,6 @@
 # sauna-timer
 
-A calm sauna timer for Garmin watches with round AMOLED screens, written in Monkey C for [Connect IQ](https://developer.garmin.com/connect-iq/). It times rounds of sauna and cool-down, shows your progress as three rings, chimes softly when each phase ends, and records the session as an activity that syncs to Garmin Connect.
+A calm sauna timer for Garmin watches with round screens, written in Monkey C for [Connect IQ](https://developer.garmin.com/connect-iq/). It times rounds of sauna and cool-down, shows your progress as three rings, chimes softly when each phase ends, and records the session as an activity that syncs to Garmin Connect.
 
 <p align="center"><img src="docs/screenshot.png" alt="The timer screen during a cool-down: three rings around a countdown, with the phase, round and temperature" width="360"></p>
 
@@ -11,21 +11,22 @@ A calm sauna timer for Garmin watches with round AMOLED screens, written in Monk
 
 ## Watches
 
-The app builds for the round AMOLED watches on Connect IQ 5.0 or later. The product ids are listed in `manifest.xml`.
+The app builds for the round watches on Connect IQ 5.0 or later, with AMOLED or memory-in-pixel screens. The product ids are listed in `manifest.xml`.
 
 - Approach S50, S70 and S72
 - D2 Air X10, Air X15, Mach 1, Mach 1 Pro, Mach 2 and Mach 2 Pro
 - Descent G2 and Mk3
+- Enduro 2, 3 and 4
 - epix (Gen 2) and epix Pro (Gen 2)
-- fēnix 8 and fēnix 9 (the AMOLED and MicroLED models, not Solar), and fēnix E
-- Forerunner 70, 165, 170, 265, 570, 965 and 970
+- fēnix 7, fēnix 8, fēnix 9 and fēnix E
+- Forerunner 70, 165, 170, 255, 265, 570, 955, 965 and 970
 - Instinct 3 AMOLED and Instinct Crossover AMOLED
 - MARQ (Gen 2) and MARQ (Gen 3)
-- quatix 7 Sapphire, quatix 7 Pro and quatix 8; tactix 7 AMOLED Edition and tactix 8
+- quatix 7, 7X Solar, 7 Sapphire, 7 Pro and 8; tactix 7, 7 AMOLED Edition and 8
 - Venu 2, Venu 3 and Venu 4
 - vívoactive 5 and 6
 
-It has been used on an epix (Gen 2). On the others it has been checked only in the simulator. The timer screen picks the largest of the watch's fonts that keeps each line inside the rings, so watches with larger system fonts show smaller text.
+It has been used on an epix (Gen 2). On the others it has been checked only in the simulator. Memory-in-pixel screens show 64 colours, so the rings' colours are rounded to the nearest of those. The timer screen picks the largest of the watch's fonts that keeps each line inside the rings, so watches with larger system fonts show smaller text.
 
 ## Using it
 
